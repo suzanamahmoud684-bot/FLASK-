@@ -1,102 +1,33 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Мой Блог Достижений</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Университет Синергия - Flask Приложение</title>
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
-
-    <nav>
-        <a href="#">Главная</a> | <a href="#">Обо мне</a>
-    </nav>
-
-    
     <header>
-        <h1>Мой Персональный Блог</h1>
+        <nav>
+            <a href="{{ url_for('home') }}">Главная</a> | 
+            <a href="{{ url_for('programmer_notes') }}">Дневник программиста</a>
+        </nav>
     </header>
 
-   
-    <main>
+    <main class="container">
       
-        <section>
-            <h2>Мои Достижения и Навыки</h2>
-            
-           
-            <div class="profile-box">
-               
-                <img src="{{ url_for('static', filename='logo.jpg') }}" alt="Моё фото">
-            </div>
-
-         
-            <p>Добро пожаловать в мой блог! Здесь я рассказываю о своих академических успехах и навыках веб-разработки на Flask.</p>
-            
-         
-            <h3>Ключевые навыки:</h3>
-            <ul>
-                <li>Изучение Python и веб-фреймворка Flask</li>
-                <li>Верстка страниц с использованием HTML5 и CSS3</li>
-                <li>Работа со структурами данных и базами данных</li>
-            </ul>
-        </section>
-
-      
-        <section>
-            <h3>Таблица мониторинга дисциплин</h3>
-            <table>
-             
-                <tr>
-                    <th>Параметры</th>
-                    <th>Тема 1: Основы Web</th>
-                    <th>Тема 2: Flask App</th>
-                    <th>Тема 3: Маршруты</th>
-                    <th>Тема 4: Шаблоны</th>
-                    <th>Теma 5: Стили CSS</th>
-                    <th>Тема 6: Базы Данных</th>
-                    <th>Тема 7: Деплой проекта</th>
-                </tr>
-               
-                <tr>
-                    <td><strong>% Выполнения темы</strong></td>
-                    <td>100%</td>
-                    <td>100%</td>
-                    <td>0%</td>
-                    <td>0%</td>
-                    <td>0%</td>
-                    <td>0%</td>
-                    <td>0%</td>
-                </tr>
-               
-                <tr>
-                    <td><strong>% Выполнения ДЗ</strong></td>
-                    <td>100%</td>
-                    <td>100%</td>
-                    <td>0%</td>
-                    <td>0%</td>
-                    <td>0%</td>
-                    <td>0%</td>
-                    <td>0%</td>
-                </tr>
-               
-                <tr>
-                    <td><strong>Комментарий</strong></td>
-                    <td>Сдано успешно</td>
-                    <td>В процессе проверки</td>
-                    <td>Предстоит изучить</td>
-                    <td>Предстоит изучить</td>
-                    <td>Предстоит изучить</td>
-                    <td>Предстоит изучить</td>
-                    <td>Предстоит изучить</td>
-                </tr>
-            </table>
-        </section>
+        {% block content %}
+        <div class="welcome-box">
+            <h1>Добро пожаловать в Блог Программиста!</h1>
+            <p>Используйте навигацию выше, чтобы перейти в свой дневник и добавить новые записи.</p>
+        </div>
+        {% endblock %}
     </main>
 
-    
     <footer>
-        <p>&copy; 2026 Все права защищены | Мой Блог на Flask</p>
+        <p>&copy; 2026 Университет Синергия. Курс: Фреймворк Flask.</p>
     </footer>
-
 </body>
 </html>
