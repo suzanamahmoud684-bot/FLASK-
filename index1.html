@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Дневник программиста</title>
+</head>
+<body>
+    <h1>Дневник программиста</h1>
+
+    <h3>Добавить новую запись</h3>
+    <form action="/" method="POST">
+        <label>Заголовок (title):</label><br>
+        <input type="text" name="title" required><br><br>
+
+        <label>Подзаголовок (subtitle):</label><br>
+        <input type="text" name="subtitle"><br><br>
+
+        <label>Текст (text):</label><br>
+        <textarea name="text" rows="5" required></textarea><br><br>
+
+        <button type="submit">Сохранить запись</button>
+    </form>
+
+    <hr>
+
+    <h3>Все записи:</h3>
+    {% if notes %}
+        {% for note in notes %}
+            <div style="border: 1px solid #ccc; padding: 10px; margin-bottom: 10px;">
+                <h2>{{ note.title }}</h2>
+                {% if note.subtitle %}
+                    <h4><i>{{ note.subtitle }}</i></h4>
+                {% endif %}
+                <p>{{ note.text }}</p>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>Записей пока нет.</p>
+    {% endif %}
+</body>
+</html>
